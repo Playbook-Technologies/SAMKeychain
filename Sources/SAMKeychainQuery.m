@@ -251,7 +251,12 @@
 	static dispatch_once_t onceToken;
 	static NSBundle *resourcesBundle = nil;
 	dispatch_once(&onceToken, ^{
-		NSURL *url = [[NSBundle bundleForClass:[SAMKeychainQuery class]] URLForResource:@"SAMKeychain" withExtension:@"bundle"];
+#if SWIFT_PACKAGE
+		NSBundle *bundle = SWIFTPM_MODULE_BUNDLE;
+#else
+		NSBundle *bundle = [NSBundle bundleForClass:[SAMKeychainQuery class]];
+#endif
+		NSURL *url = [bundle URLForResource:@"SAMKeychain" withExtension:@"bundle"];
 		resourcesBundle = [NSBundle bundleWithURL:url];
 	});
 	
